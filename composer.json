@@ -1,0 +1,8 @@
+{
+    "require": {
+        "phpmailer/phpmailer": "^6.10",
+        "dompdf/dompdf": "^3.1",
+        "phpoffice/phpspreadsheet": "^5.11",
+        "robthree/twofactorauth": "^3.0"
+    }
+}

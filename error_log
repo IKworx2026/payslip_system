@@ -1,0 +1,115 @@
+[04-Nov-2025 06:41:23 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'ikwortgw_intern_management_db.users' doesn't exist in /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php:39
+Stack trace:
+#0 /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php(39): mysqli->query('SELECT * FROM u...')
+#1 {main}
+  thrown in /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php on line 39
+[04-Nov-2025 06:41:49 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'ikwortgw_intern_management_db.users' doesn't exist in /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php:39
+Stack trace:
+#0 /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php(39): mysqli->query('SELECT * FROM u...')
+#1 {main}
+  thrown in /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php on line 39
+[04-Nov-2025 06:43:27 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'ikwortgw_intern_management_db.users' doesn't exist in /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php:39
+Stack trace:
+#0 /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php(39): mysqli->query('SELECT * FROM u...')
+#1 {main}
+  thrown in /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php on line 39
+[04-Nov-2025 07:21:23 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'ikwortgw_intern_management_db.users' doesn't exist in /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php:39
+Stack trace:
+#0 /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php(39): mysqli->query('SELECT * FROM u...')
+#1 {main}
+  thrown in /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php on line 39
+[04-Nov-2025 07:21:32 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'ikwortgw_intern_management_db.users' doesn't exist in /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php:39
+Stack trace:
+#0 /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php(39): mysqli->query('SELECT * FROM u...')
+#1 {main}
+  thrown in /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php on line 39
+[04-Nov-2025 09:00:35 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'ikwortgw_intern_management_db.users' doesn't exist in /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php:39
+Stack trace:
+#0 /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php(39): mysqli->query('SELECT * FROM u...')
+#1 {main}
+  thrown in /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php on line 39
+[04-Nov-2025 11:19:47 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'ikwortgw_intern_management_db.users' doesn't exist in /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php:39
+Stack trace:
+#0 /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php(39): mysqli->query('SELECT * FROM u...')
+#1 {main}
+  thrown in /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php on line 39
+[04-Nov-2025 12:12:40 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'ikwortgw_intern_management_db.users' doesn't exist in /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php:39
+Stack trace:
+#0 /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php(39): mysqli->query('SELECT * FROM u...')
+#1 {main}
+  thrown in /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php on line 39
+[05-Nov-2025 06:23:36 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'ikwortgw_intern_management_db.users' doesn't exist in /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php:39
+Stack trace:
+#0 /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php(39): mysqli->query('SELECT * FROM u...')
+#1 {main}
+  thrown in /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php on line 39
+[05-Nov-2025 06:43:28 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'ikwortgw_intern_management_db.users' doesn't exist in /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php:39
+Stack trace:
+#0 /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php(39): mysqli->query('SELECT * FROM u...')
+#1 {main}
+  thrown in /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php on line 39
+[05-Nov-2025 06:43:36 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'ikwortgw_intern_management_db.users' doesn't exist in /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php:39
+Stack trace:
+#0 /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php(39): mysqli->query('SELECT * FROM u...')
+#1 {main}
+  thrown in /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php on line 39
+[05-Nov-2025 06:57:16 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'ikwortgw_intern_management_db.users' doesn't exist in /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php:39
+Stack trace:
+#0 /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php(39): mysqli->query('SELECT * FROM u...')
+#1 {main}
+  thrown in /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php on line 39
+[05-Nov-2025 07:20:27 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'ikwortgw_intern_management_db.users' doesn't exist in /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php:39
+Stack trace:
+#0 /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php(39): mysqli->query('SELECT * FROM u...')
+#1 {main}
+  thrown in /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php on line 39
+[05-Nov-2025 07:20:32 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'ikwortgw_intern_management_db.users' doesn't exist in /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php:39
+Stack trace:
+#0 /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php(39): mysqli->query('SELECT * FROM u...')
+#1 {main}
+  thrown in /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php on line 39
+[05-Nov-2025 07:24:28 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'ikwortgw_intern_management_db.users' doesn't exist in /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php:39
+Stack trace:
+#0 /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php(39): mysqli->query('SELECT * FROM u...')
+#1 {main}
+  thrown in /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php on line 39
+[05-Nov-2025 08:19:21 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'ikwortgw_intern_management_db.users' doesn't exist in /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php:39
+Stack trace:
+#0 /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php(39): mysqli->query('SELECT * FROM u...')
+#1 {main}
+  thrown in /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php on line 39
+[05-Nov-2025 08:31:26 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'ikwortgw_intern_management_db.users' doesn't exist in /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php:39
+Stack trace:
+#0 /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php(39): mysqli->query('SELECT * FROM u...')
+#1 {main}
+  thrown in /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php on line 39
+[05-Nov-2025 09:35:52 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'ikwortgw_intern_management_db.users' doesn't exist in /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php:39
+Stack trace:
+#0 /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php(39): mysqli->query('SELECT * FROM u...')
+#1 {main}
+  thrown in /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php on line 39
+[05-Nov-2025 09:36:49 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'ikwortgw_intern_management_db.users' doesn't exist in /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php:39
+Stack trace:
+#0 /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php(39): mysqli->query('SELECT * FROM u...')
+#1 {main}
+  thrown in /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php on line 39
+[05-Nov-2025 09:39:54 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'ikwortgw_intern_management_db.users' doesn't exist in /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php:39
+Stack trace:
+#0 /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php(39): mysqli->query('SELECT * FROM u...')
+#1 {main}
+  thrown in /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/index.php on line 39
+[13-Nov-2026 08:26:00 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'ikwortgw_intern_management_db.employees' doesn't exist in /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/full_payslip.php:70
+Stack trace:
+#0 /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/full_payslip.php(70): mysqli->query('SELECT user_id,...')
+#1 {main}
+  thrown in /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/full_payslip.php on line 70
+[13-Nov-2026 09:32:33 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'ikwortgw_intern_management_db.employees' doesn't exist in /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/full_payslip.php:70
+Stack trace:
+#0 /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/full_payslip.php(70): mysqli->query('SELECT user_id,...')
+#1 {main}
+  thrown in /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/full_payslip.php on line 70
+[16-Nov-2026 08:31:45 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'ikwortgw_intern_management_db.employees' doesn't exist in /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/full_payslip.php:70
+Stack trace:
+#0 /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/full_payslip.php(70): mysqli->query('SELECT user_id,...')
+#1 {main}
+  thrown in /home/ikwortgw/onlineapp.ikworx.co.za/pay_system/payslip_system/full_payslip.php on line 70
