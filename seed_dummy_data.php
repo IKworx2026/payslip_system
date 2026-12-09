@@ -13,10 +13,11 @@
  *   A few carry open overdue from last month (half-pay shortfall).
  *
  * Year mode:
- *   Simulates Jan–Dec with half-pays and overdue catch-ups.
+ *   Simulates Jan–Dec with half-pays and overdue catch-ups via arrangements.
  */
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/includes/payslip_helpers.php';
+require_once __DIR__ . '/includes/payment_arrangements.php';
 
 if (PHP_SAPI !== 'cli') {
     if (!in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true)) {
@@ -161,8 +162,10 @@ try {
     out('Extra employees upserted: ' . count($extraEmployees));
     out('Monthly salary set to R' . number_format($MONTHLY, 2) . ' for all employees');
 
+    $conn->query('DELETE FROM payment_arrangement_payments');
+    $conn->query('DELETE FROM payment_arrangements');
     $conn->query('DELETE FROM payslips');
-    out('Cleared existing payslips');
+    out('Cleared existing payslips and arrangements');
 
     $employees = [];
     $res = $conn->query('SELECT employee_id, first_name, last_name, is_active FROM employees ORDER BY user_id');
@@ -176,6 +179,12 @@ try {
     $catchCount = 0;
     $openDueEmployees = 0;
     $unpaidThisMonth = 0;
+
+    $uid = null;
+    $uRes = $conn->query("SELECT user_id FROM users WHERE username = 'admin' LIMIT 1");
+    if ($uRes && ($u = $uRes->fetch_assoc())) {
+        $uid = (int) $u['user_id'];
+    }
 
     if ($mode === 'month') {
         // A few active employees get last-month half-pay → open overdue (not caught up).
@@ -238,7 +247,7 @@ try {
     } else {
         /**
          * Half-pay month indices (0=Jan … 11=Dec).
-         * Each half-pay creates R1,900 overdue; matching catch month settles it via Pay Overdue.
+         * Each half-pay creates R1,900 overdue; matching catch month settles it via an arrangement.
          */
         $patterns = [
             ['half' => [2, 6], 'catch' => [3, 7]],
@@ -311,9 +320,32 @@ try {
                     $openDue = payslip_get_carried_due($conn, $eid);
                     if ($openDue > 0) {
                         $payDate = sprintf('%d-%02d-28', $YEAR, $m);
-                        $paid = payslip_pay_overdue($conn, $eid, $openDue, $payDate);
+                        $created = pa_create($conn, [
+                            'employee_id' => $eid,
+                            'original_amount' => $openDue,
+                            'instalment_type' => 'fixed',
+                            'instalment_amount' => $openDue,
+                            'start_date' => $payDate,
+                            'notes' => 'Seed catch-up arrangement',
+                        ], $uid ?? null);
+                        if (!$created['ok']) {
+                            throw new RuntimeException("Arrangement create failed for {$eid} {$payDate}: " . ($created['error'] ?? ''));
+                        }
+                        $arrId = (int) $created['id'];
+                        $approved = pa_approve($conn, $arrId, $uid ?? null);
+                        if (!$approved['ok']) {
+                            throw new RuntimeException("Arrangement approve failed for {$eid} {$payDate}: " . ($approved['error'] ?? ''));
+                        }
+                        $paid = pa_apply_payment(
+                            $conn,
+                            $arrId,
+                            $openDue,
+                            $payDate,
+                            $uid ?? null,
+                            'Seed catch-up instalment'
+                        );
                         if (!$paid['ok']) {
-                            throw new RuntimeException("Overdue pay failed for {$eid} {$payDate}: " . $paid['error']);
+                            throw new RuntimeException("Arrangement payment failed for {$eid} {$payDate}: " . ($paid['error'] ?? ''));
                         }
                         $count++;
                         $yearPaid += (float) $paid['paid'];
@@ -344,11 +376,6 @@ try {
         "INSERT INTO audit_log (user_id, username, action, entity_type, entity_id, old_values, new_values)
          VALUES (?, ?, ?, ?, ?, ?, ?)"
     );
-    $uid = null;
-    $uRes = $conn->query("SELECT user_id FROM users WHERE username = 'admin' LIMIT 1");
-    if ($uRes && ($u = $uRes->fetch_assoc())) {
-        $uid = (int) $u['user_id'];
-    }
     $note = json_encode([
         'note' => $mode === 'month'
             ? 'current-month unpaid + few overdues seed'
@@ -362,7 +389,7 @@ try {
     $samples = [
         [$uid, 'admin', 'login', 'auth', (string) $uid, null, null],
         [$uid, 'admin', 'create', 'payslip', 'seed', null, $note],
-        [$uid, 'admin', 'pay_overdue', 'payslip', 'seed', null, $note],
+        [$uid, 'admin', 'instalment', 'payment_arrangement', 'seed', null, $note],
     ];
     foreach ($samples as $a) {
         $audit->bind_param('issssss', $a[0], $a[1], $a[2], $a[3], $a[4], $a[5], $a[6]);
@@ -394,7 +421,7 @@ try {
         out("Months:        Jan–Dec {$YEAR}");
         out("Payslips:      {$payCount} (inserted {$count})");
         out("Half-pay rows: {$halfCount} (created overdue shortfalls)");
-        out("Catch-up rows: {$catchCount} (settled via Pay Overdue)");
+        out("Catch-up rows: {$catchCount} (settled via arrangements)");
     }
     out("Overdue rows:  {$overdue} still marked overdue");
     out("Open due now:  {$openDueEmployees} employees · R" . number_format($openDueTotal, 2));

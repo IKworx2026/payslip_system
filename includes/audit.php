@@ -344,7 +344,7 @@ function audit_summary(array $row): string
 
         case 'pay_overdue|payslip':
             $paid = isset($new['paid']) ? ' ' . audit_money($new['paid']) : '';
-            return "Paid overdue{$paid}{$who}";
+            return "Paid overdue{$paid}{$who} (legacy direct)";
 
         case 'create|payment_arrangement':
             $amt = isset($new['original_amount']) ? ' ' . audit_money($new['original_amount']) : '';

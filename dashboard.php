@@ -98,6 +98,10 @@ if ($rEmpList) {
 }
 
 $overdueList = array_slice($openOverdue, 0, 10);
+foreach ($overdueList as &$odRow) {
+    $odRow['arrangement'] = pa_get_active_for_employee($conn, $odRow['employee_id']);
+}
+unset($odRow);
 $arrangementStats = pa_summary_stats($conn);
 $activeArrangements = array_slice(
     array_values(array_filter(
@@ -127,31 +131,14 @@ require __DIR__ . '/includes/layout_start.php';
   <p class="page-eyebrow">Welcome back · <?= htmlspecialchars($monthLabel) ?> payroll</p>
   <div class="page-header-row">
     <h1 class="page-title">Today's payroll</h1>
-    <div class="d-flex flex-wrap gap-2">
-      <a href="bulk_payslip.php" class="btn btn-outline-primary">Bulk Payment</a>
-      <a href="export_payslips.php?all=1&amp;month=<?= urlencode(date('Y-m', strtotime($latestPeriod))) ?>" class="btn btn-outline-secondary">Export to Excel</a>
-    </div>
   </div>
 
   
-  <div class="action-bar">
-    <a href="full_payslip.php" class="btn btn-primary">Create Payslip</a>
-    <a href="add_employee.php?type=employee" class="btn btn-outline-secondary">Add Employee</a>
-    <a href="add_employee.php?type=intern" class="btn btn-outline-secondary">Add Intern</a>
-    <span class="small text-muted align-self-center">
-      <?= (int) $stats['employee_count'] ?> employees · <?= (int) $stats['intern_count'] ?> interns
-    </span>
-  </div>
-
   <div class="dashboard-grid">
     <div class="soft-card">
       <div class="soft-card-header">
         <span>Month left (salary) · <?= htmlspecialchars($monthLabel) ?></span>
-        <span class="small">
-          <a href="employees.php">Employees</a>
-          ·
-          <a href="interns.php">Interns</a>
-        </span>
+        
       </div>
       <?php if (empty($salaryBalances)): ?>
         <div class="empty-state">
@@ -214,7 +201,7 @@ require __DIR__ . '/includes/layout_start.php';
     <div class="soft-card">
       <div class="soft-card-header">
         <span>Open overdue (current)</span>
-        <a href="pay_overdue.php" class="small">Pay overdue</a>
+        <a href="pay_overdue.php" class="small">View overdue</a>
       </div>
       <?php if (empty($overdueList)): ?>
         <div class="empty-state">
@@ -239,7 +226,13 @@ require __DIR__ . '/includes/layout_start.php';
                     <div class="small text-muted"><code><?= htmlspecialchars($row['employee_id']) ?></code></div>
                   </td>
                   <td class="text-danger fw-semibold">R <?= number_format((float) $row['open_due'], 2) ?></td>
-                  <td><a class="btn btn-sm btn-primary" href="pay_overdue.php">Pay</a></td>
+                  <td class="text-nowrap">
+                    <?php if (!empty($row['arrangement'])): ?>
+                      <a class="btn btn-sm btn-primary" href="payment_arrangement.php?id=<?= (int) $row['arrangement']['id'] ?>">Record payment</a>
+                    <?php else: ?>
+                      <a class="btn btn-sm btn-primary" href="payment_arrangement.php?new=1&amp;employee_id=<?= urlencode($row['employee_id']) ?>">Arrange</a>
+                    <?php endif; ?>
+                  </td>
                 </tr>
               <?php endforeach; ?>
             </tbody>

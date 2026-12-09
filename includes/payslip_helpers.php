@@ -7,11 +7,13 @@
  *   - New slip stores overdue_bf (brought forward) + salary_due (closing balance after this payment).
  *   - Slip payment (cash out): salary_paid = gross + overtime + travel + overdue_bf - salary_due
  *     • Half-pay:   bf=0, due=1900, gross=3800 → paid 1900, status overdue
- *     • Catch-up:   bf=1900, due=0,  gross=0    → paid 1900 via Pay Overdue
+ *     • Catch-up:   bf=1900, due=0,  gross=0    → paid 1900 via arrangement instalment
+ *   - Tracking: pay_overdue.php lists open balances only
+ *   - Settlement: payment arrangements (pa_apply_payment → payslip_pay_overdue)
  *
  * Month left (salary only — overdue is tracked separately):
  *   - Counts only this month's normal salary: gross + overtime + travel − salary_due
- *   - Pay Overdue catch-ups do NOT reduce month remaining
+ *   - Arrangement catch-ups do NOT reduce month remaining
  */
 
 function payslip_default_monthly_salary(): float
@@ -174,7 +176,7 @@ function payslip_monthly_entitlement(float $annual): float
 
 /**
  * Normal salary already paid toward monthly entitlement in a calendar month (Y-m).
- * Does not include Pay Overdue catch-up amounts.
+ * Does not include arrangement catch-up amounts.
  */
 function payslip_month_paid(mysqli $conn, string $employeeId, string $yearMonth): float
 {
@@ -229,7 +231,7 @@ function payslip_period_balances(mysqli $conn, string $employeeId, ?string $asOf
 
 /**
  * Current open overdue for an employee (sum of unsettled shortfalls).
- * Overdue is only payable via pay_overdue.php — not create/bulk payslip.
+ * Settlement is only via payment arrangements — not create/bulk payslip.
  */
 function payslip_get_carried_due(mysqli $conn, string $employeeId): float
 {
@@ -309,7 +311,7 @@ function payslip_settle_open_overdue(mysqli $conn, string $employeeId, ?int $bef
 }
 
 /**
- * Pay overdue only — dedicated flow (pay_overdue.php).
+ * Settle open overdue (internal — called by payment arrangements only).
  * Creates a payslip row recording the overdue payment and settles prior shortfalls.
  *
  * @return array{ok:bool,error?:string,payslip_id?:int,paid?:float,remaining?:float,open_before?:float}

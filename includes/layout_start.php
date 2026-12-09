@@ -81,7 +81,7 @@ function app_nav_active(string $file, string $current): string
       <li>
         <a class="<?= app_nav_active('pay_overdue.php', $currentPage) ?>" href="pay_overdue.php">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h2"/></svg>
-          Pay Overdue
+          Overdue
         </a>
       </li>
       <li>

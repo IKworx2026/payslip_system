@@ -595,7 +595,7 @@ function pa_activate_due(mysqli $conn): int
 
 /**
  * Apply an instalment / partial payment toward an approved arrangement.
- * Settles corresponding open overdue via payslip_pay_overdue and records history.
+ * This is the only UI path that settles open overdue (via payslip_pay_overdue).
  *
  * @return array{ok:bool,error?:string,payment_id?:int,paid?:float,balance_after?:float,payslip_id?:int,arrangement?:array}
  */

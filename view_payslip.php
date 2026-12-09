@@ -299,7 +299,8 @@ require __DIR__ . '/includes/layout_start.php';
         <div class="soft-card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
           <span>Overdue settlements · <?= htmlspecialchars($month) ?></span>
           <div class="d-flex align-items-center gap-2 flex-wrap">
-            <a href="pay_overdue.php" class="small me-2">Pay overdue</a>
+            <a href="payment_arrangements.php" class="small me-2">Arrangements</a>
+            <a href="pay_overdue.php" class="small me-2">Overdue</a>
             <span class="small text-muted" id="email-selected-label" hidden>0 selected</span>
             <button type="button" class="btn btn-sm btn-outline-secondary" onclick="toggleAllPayslips(true)" <?= $listCount === 0 ? 'disabled' : '' ?>>Select all</button>
             <button type="button" class="btn btn-sm btn-outline-secondary" onclick="toggleAllPayslips(false)" <?= $listCount === 0 ? 'disabled' : '' ?>>Clear</button>
@@ -318,7 +319,7 @@ require __DIR__ . '/includes/layout_start.php';
         <?php if (empty($overdueSettlements)): ?>
           <div class="empty-state">
             <strong>No overdue settlements</strong>
-            Catch-up payments made via Pay Overdue appear here.
+            Catch-up payments made via arrangements appear here.
           </div>
         <?php else: ?>
           <div class="table-responsive">

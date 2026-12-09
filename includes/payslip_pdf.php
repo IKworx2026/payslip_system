@@ -328,7 +328,7 @@ function generate_overdue_settlement_html(array $data): string
 
     $statusNote = $outstanding > 0.009
         ? '<div class="note">Partial settlement. R ' . payslip_pdf_money($outstanding)
-            . ' overdue remains open and can be cleared on Pay Overdue.</div>'
+            . ' overdue remains open and can be settled via a payment arrangement.</div>'
         : '<div class="cleared-note">Overdue balance fully settled on this payment.</div>';
 
     return '<!DOCTYPE html>
@@ -510,7 +510,7 @@ function generate_payslip_html(array $data): string
     if ($hasOutstanding) {
         $notesHtml .= '<div class="note">Pending / overdue balance of R '
             . payslip_pdf_money($outstanding)
-            . ' is still owed. Clear it on Pay Overdue.</div>';
+            . ' is still owed. Settle it via a payment arrangement.</div>';
     } elseif ($fullyClearedOverdue) {
         $notesHtml .= '<div class="cleared-note">Prior overdue of R '
             . payslip_pdf_money($overdueCleared)

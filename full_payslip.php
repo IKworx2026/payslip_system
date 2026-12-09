@@ -129,7 +129,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_payslip'])) {
             }
 
             if ($openDue > 0) {
-                $extra .= ' · open overdue R' . number_format($openDue, 2) . ' (pay on Pay Overdue / Arrangements)';
+                $extra .= ' · open overdue R' . number_format($openDue, 2) . ' (settle via Arrangements)';
             }
             $extra .= ' · month left R' . number_format($bal['month_remaining'], 2);
             $actionLabel = $wasUpdate ? 'updated' : 'saved';
@@ -580,7 +580,7 @@ require __DIR__ . '/includes/layout_start.php';
       <div><label>Contact No</label><input type="text" id="contactNo" readonly></div>
       <div><label>Monthly salary</label><input type="text" id="monthlySalary" readonly></div>
       <div><label>Month left (salary)</label><input type="text" id="monthRemaining" readonly style="font-weight:700;color:#2b6cb0" title="Monthly salary minus normal salary paid this month (overdue settled separately)"></div>
-      <div><label>Open overdue</label><input type="text" id="openOverdue" readonly style="font-weight:700;color:#c05621" title="Tracked separately — settle on Pay Overdue"></div>
+      <div><label>Open overdue</label><input type="text" id="openOverdue" readonly style="font-weight:700;color:#c05621" title="Tracked separately — settle via Arrangements"></div>
       <div style="grid-column:1 / -1">
         <label>Payment arrangement</label>
         <div id="arrangementBox" class="note" style="padding:10px 12px;background:#fff8e1;border:1px solid #f6e05e;border-radius:8px;display:none">
@@ -617,7 +617,7 @@ require __DIR__ . '/includes/layout_start.php';
     </table>
     <p class="note" style="margin:6px 0 12px;color:#666;font-size:12px">
       Entitlement = Gross + Overtime + Travel. If <strong>Amount paid</strong> is less, the difference is overdue
-      and can only be cleared on <a href="pay_overdue.php">Pay Overdue</a>.
+      and can only be settled through a <a href="payment_arrangements.php">payment arrangement</a>.
     </p>
 
     <div class="section-title">Computation of Gross Salary</div>
@@ -722,7 +722,7 @@ require __DIR__ . '/includes/layout_start.php';
                 if (data.ok) {
                     const due = Number(data.salary_due || 0);
                     document.getElementById('openOverdue').value = due > 0
-                        ? ('R ' + due.toFixed(2) + ' — Pay Overdue / Arrangements')
+                        ? ('R ' + due.toFixed(2) + ' — settle via Arrangements')
                         : 'R 0.00';
                     if (typeof data.month_remaining === 'number') {
                         baseMonthRemaining = Number(data.month_remaining);
@@ -833,7 +833,7 @@ require __DIR__ . '/includes/layout_start.php';
         const shortfall = parse(document.getElementById('salaryDue').value);
         let msg = 'Save this payslip to the database?';
         if (shortfall > 0) {
-            msg += '\n\nUnpaid R' + shortfall.toFixed(2) + ' will be added to overdue (pay later on Pay Overdue).';
+            msg += '\n\nUnpaid R' + shortfall.toFixed(2) + ' will be added to overdue (settle later via Arrangements).';
         }
         const applyArr = document.getElementById('applyArrangementInstalment').checked && activeArrangement;
         if (applyArr) {

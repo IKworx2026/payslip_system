@@ -78,7 +78,7 @@ require __DIR__ . '/includes/layout_start.php';
 
   <div class="action-bar mb-3">
     <a href="payment_arrangement.php?new=1" class="btn btn-primary">New arrangement</a>
-    <a href="pay_overdue.php" class="btn btn-outline-secondary">Pay overdue</a>
+    <a href="pay_overdue.php" class="btn btn-outline-secondary">View overdue</a>
     <div class="d-flex flex-wrap gap-2 ms-auto">
       <?php
         $filters = [
